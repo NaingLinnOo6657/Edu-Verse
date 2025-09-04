@@ -1,0 +1,577 @@
+<html class="scroll-smooth" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   EduVerse: The Future of Collaborative Learning
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #E5F2FF;
+    }
+    /* Glassmorphism card */
+    .glass-card {
+      background: rgba(255 255 255 / 0.15);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-radius: 1rem;
+      border: 1px solid rgba(255 255 255 / 0.3);
+      box-shadow: 0 8px 32px 0 rgba(51, 145, 255, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px 0 rgba(51, 145, 255, 0.3);
+    }
+    /* Neumorphism button */
+    .neumorph-btn {
+      background: #E5F2FF;
+      border-radius: 12px;
+      box-shadow:
+        6px 6px 12px #c1d5f7,
+        -6px -6px 12px #ffffff;
+      transition: box-shadow 0.3s ease, transform 0.2s ease;
+    }
+    .neumorph-btn:hover {
+      box-shadow:
+        inset 6px 6px 12px #c1d5f7,
+        inset -6px -6px 12px #ffffff;
+      transform: translateY(-2px);
+    }
+    /* Tab active underline */
+    .tab-active {
+      border-bottom: 3px solid #FFB833;
+      font-weight: 700;
+      color: #FFB833;
+    }
+    /* Scrollbar for horizontal tabs */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+ </head>
+ <body class="text-gray-900 selection:bg-[#3391FF] selection:text-white">
+  <!-- Mobile Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white bg-opacity-90 backdrop-blur-md border-t border-gray-200 md:hidden z-50 flex justify-around py-2">
+   <a aria-label="Home" class="flex flex-col items-center text-[#3391FF] hover:text-[#FFB833] transition-colors duration-300" href="#hero">
+    <i class="fas fa-home fa-lg">
+    </i>
+    <span class="text-xs mt-1 font-semibold">
+     Home
+    </span>
+   </a>
+   <a aria-label="Features" class="flex flex-col items-center text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#features">
+    <i class="fas fa-layer-group fa-lg">
+    </i>
+    <span class="text-xs mt-1 font-semibold">
+     Features
+    </span>
+   </a>
+   <a aria-label="Roadmap" class="flex flex-col items-center text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#roadmap">
+    <i class="fas fa-map fa-lg">
+    </i>
+    <span class="text-xs mt-1 font-semibold">
+     Roadmap
+    </span>
+   </a>
+   <a aria-label="Contact" class="flex flex-col items-center text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#contact">
+    <i class="fas fa-envelope fa-lg">
+    </i>
+    <span class="text-xs mt-1 font-semibold">
+     Contact
+    </span>
+   </a>
+  </nav>
+  <!-- Desktop Sidebar Navigation -->
+  <aside aria-label="Sidebar Navigation" class="hidden md:flex fixed top-0 left-0 h-full w-20 flex-col items-center bg-white bg-opacity-90 backdrop-blur-md border-r border-gray-200 z-50 py-8 space-y-10">
+   <a aria-label="Home" class="text-[#3391FF] hover:text-[#FFB833] transition-colors duration-300" href="#hero">
+    <i class="fas fa-home fa-2x">
+    </i>
+   </a>
+   <a aria-label="Problem We Solve" class="text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#problem">
+    <i class="fas fa-exclamation-circle fa-2x">
+    </i>
+   </a>
+   <a aria-label="Features" class="text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#features">
+    <i class="fas fa-layer-group fa-2x">
+    </i>
+   </a>
+   <a aria-label="AI Chatbot" class="text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#ai-chatbot">
+    <i class="fas fa-robot fa-2x">
+    </i>
+   </a>
+   <a aria-label="Virtual Classroom" class="text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#virtual-classroom">
+    <i class="fas fa-video fa-2x">
+    </i>
+   </a>
+   <a aria-label="Channels and E-Library" class="text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#channels-elibrary">
+    <i class="fas fa-book fa-2x">
+    </i>
+   </a>
+   <a aria-label="Dynamic Profiles" class="text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#dynamic-profiles">
+    <i class="fas fa-users fa-2x">
+    </i>
+   </a>
+   <a aria-label="Roadmap" class="text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#roadmap">
+    <i class="fas fa-map fa-2x">
+    </i>
+   </a>
+   <a aria-label="Contact" class="text-gray-600 hover:text-[#FFB833] transition-colors duration-300" href="#contact">
+    <i class="fas fa-envelope fa-2x">
+    </i>
+   </a>
+  </aside>
+  <!-- Main Content Wrapper -->
+  <main class="md:ml-20 flex flex-col min-h-screen">
+   <!-- Hero Section -->
+   <section class="relative flex flex-col justify-center items-center text-center px-6 pt-24 pb-20 bg-[#E5F2FF]" id="hero">
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#3391FF] leading-tight max-w-4xl drop-shadow-md">
+     EduVerse
+    </h1>
+    <p class="mt-4 text-xl sm:text-2xl md:text-3xl font-semibold text-gray-700 max-w-3xl drop-shadow-sm">
+     The Future of Collaborative Learning
+    </p>
+    <p class="mt-6 max-w-3xl text-gray-600 text-lg sm:text-xl leading-relaxed">
+     An AI-enhanced platform revolutionizing how students, professionals, and educators collaborate, learn, and grow together.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-6">
+     <a class="neumorph-btn px-8 py-3 text-[#FFB833] font-semibold text-lg shadow-md hover:text-white hover:bg-[#FFB833] transition-colors duration-300 rounded-lg cursor-pointer select-none" href="#features">
+      Explore Features
+     </a>
+     <a class="neumorph-btn px-8 py-3 text-[#3391FF] font-semibold text-lg shadow-md hover:text-white hover:bg-[#3391FF] transition-colors duration-300 rounded-lg cursor-pointer select-none" href="https://9000-firebase-studio-1755588039678.cluster-xpmcxs2fjnhg6xvn446ubtgpio.cloudworkstations.dev">
+      Try Demo
+     </a>
+     <a class="neumorph-btn px-8 py-3 text-[#FFB833] font-semibold text-lg shadow-md hover:text-white hover:bg-[#FFB833] transition-colors duration-300 rounded-lg cursor-pointer select-none" href="#contact">
+      Join EduVerse
+     </a>
+    </div>
+    <div class="mt-16 w-full max-w-5xl relative">
+     <img alt="Illustration of EduVerse AI tutor mascot interacting with diverse students in a futuristic virtual classroom environment, symbolizing collaboration and AI-enhanced learning" class="mx-auto rounded-3xl shadow-lg animate-fadeIn" height="400" loading="lazy" src="https://storage.googleapis.com/a1aa/image/674be9dd-f754-420c-551e-e744b82cda37.jpg" width="800"/>
+    </div>
+   </section>
+   <!-- Problem We Solve Section -->
+   <section class="px-6 py-16 max-w-7xl mx-auto w-full" id="problem">
+    <h2 class="text-3xl font-extrabold text-[#3391FF] mb-8 text-center md:text-left">
+     The Problem We Solve
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+     <div class="glass-card p-8 flex flex-col items-center text-center md:text-left">
+      <i class="fas fa-user-friends fa-3x text-[#FFB833] mb-6">
+      </i>
+      <h3 class="text-xl font-semibold mb-3 text-[#3391FF]">
+       Disconnected Learning
+      </h3>
+      <p class="text-gray-700">
+       Traditional learning environments lack seamless collaboration tools, leaving students and educators isolated.
+      </p>
+     </div>
+     <div class="glass-card p-8 flex flex-col items-center text-center md:text-left">
+      <i class="fas fa-brain fa-3x text-[#FFB833] mb-6">
+      </i>
+      <h3 class="text-xl font-semibold mb-3 text-[#3391FF]">
+       Limited AI Integration
+      </h3>
+      <p class="text-gray-700">
+       Current platforms underutilize AI, missing opportunities to personalize and enhance the learning experience.
+      </p>
+     </div>
+     <div class="glass-card p-8 flex flex-col items-center text-center md:text-left">
+      <i class="fas fa-clock fa-3x text-[#FFB833] mb-6">
+      </i>
+      <h3 class="text-xl font-semibold mb-3 text-[#3391FF]">
+       Inefficient Resource Access
+      </h3>
+      <p class="text-gray-700">
+       Learners struggle to find relevant materials and channels, wasting valuable time and effort.
+      </p>
+     </div>
+    </div>
+   </section>
+   <!-- Features Section -->
+   <section class="px-6 py-16 max-w-7xl mx-auto w-full" id="features">
+    <h2 class="text-3xl font-extrabold text-[#3391FF] mb-12 text-center md:text-left">
+     Features
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+     <div class="glass-card p-8 flex flex-col h-full">
+      <div class="flex items-center mb-6">
+       <i class="fas fa-robot fa-3x text-[#FFB833] mr-4">
+       </i>
+       <h3 class="text-xl font-semibold text-[#3391FF]">
+        AI-Powered Assistance
+       </h3>
+      </div>
+      <p class="text-gray-700 flex-grow">
+       Intelligent AI tutors provide instant answers, personalized guidance, and adaptive learning paths.
+      </p>
+     </div>
+     <div class="glass-card p-8 flex flex-col h-full">
+      <div class="flex items-center mb-6">
+       <i class="fas fa-video fa-3x text-[#FFB833] mr-4">
+       </i>
+       <h3 class="text-xl font-semibold text-[#3391FF]">
+        Virtual Classrooms
+       </h3>
+      </div>
+      <p class="text-gray-700 flex-grow">
+       Real-time video meetings with interactive tools foster engaging and collaborative sessions.
+      </p>
+     </div>
+     <div class="glass-card p-8 flex flex-col h-full">
+      <div class="flex items-center mb-6">
+       <i class="fas fa-book fa-3x text-[#FFB833] mr-4">
+       </i>
+       <h3 class="text-xl font-semibold text-[#3391FF]">
+        Channels &amp; E-Library
+       </h3>
+      </div>
+      <p class="text-gray-700 flex-grow">
+       Organized channels and a rich e-library make accessing resources intuitive and efficient.
+      </p>
+     </div>
+    </div>
+   </section>
+   <!-- AI Chatbot Section -->
+   <section class="px-6 py-16 max-w-7xl mx-auto w-full" id="ai-chatbot">
+    <h2 class="text-3xl font-extrabold text-[#3391FF] mb-10 text-center md:text-left">
+     AI Chatbot Demo
+    </h2>
+    <div class="glass-card p-8 max-w-4xl mx-auto shadow-lg relative">
+     <div class="flex flex-col space-y-6">
+      <div class="flex items-start space-x-4">
+       <img alt="Avatar of EduVerse AI Tutor chatbot, a friendly futuristic robot with glowing blue eyes and a headset" class="w-12 h-12 rounded-full shadow-md" height="48" loading="lazy" src="https://storage.googleapis.com/a1aa/image/8f2f348e-aacf-44d1-0888-e1564baa2b93.jpg" width="48"/>
+       <div class="bg-[#3391FF] text-white rounded-xl p-4 max-w-[80%] shadow-md animate-fadeIn">
+        <p>
+         Hello! I'm your EduVerse AI Tutor 🤖. Ask me anything about your courses or collaborative learning.
+        </p>
+       </div>
+      </div>
+      <div class="flex items-start space-x-4 justify-end">
+       <div class="bg-[#FFB833] text-white rounded-xl p-4 max-w-[80%] shadow-md animate-fadeIn">
+        <p>
+         How can I improve my study habits using EduVerse?
+        </p>
+       </div>
+       <img alt="Avatar of a user, a young professional with glasses and a friendly smile" class="w-12 h-12 rounded-full shadow-md" height="48" loading="lazy" src="https://storage.googleapis.com/a1aa/image/64c04e71-c019-4c88-7ee4-bd8e74848f66.jpg" width="48"/>
+      </div>
+      <div class="flex items-start space-x-4">
+       <img alt="Avatar of EduVerse AI Tutor chatbot, a friendly futuristic robot with glowing blue eyes and a headset" class="w-12 h-12 rounded-full shadow-md" height="48" loading="lazy" src="https://storage.googleapis.com/a1aa/image/8f2f348e-aacf-44d1-0888-e1564baa2b93.jpg" width="48"/>
+       <div class="bg-[#3391FF] text-white rounded-xl p-4 max-w-[80%] shadow-md animate-fadeIn">
+        <p>
+         Try setting daily goals and using our collaboration channels to stay motivated. I can help you track progress!
+        </p>
+       </div>
+      </div>
+      <form class="mt-6 flex space-x-4" onsubmit="return false;">
+       <input aria-label="Type your question to EduVerse AI Tutor" class="flex-grow rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3391FF] focus:border-transparent transition" placeholder="Ask the AI Tutor..." type="text"/>
+       <button class="neumorph-btn px-6 py-3 bg-[#3391FF] text-white font-semibold rounded-lg shadow-md hover:bg-[#2878e0] transition-colors duration-300" type="submit">
+        Send
+       </button>
+      </form>
+     </div>
+    </div>
+   </section>
+   <!-- Virtual Classroom Section -->
+   <section class="px-6 py-16 max-w-7xl mx-auto w-full" id="virtual-classroom">
+    <h2 class="text-3xl font-extrabold text-[#3391FF] mb-10 text-center md:text-left">
+     Virtual Classroom
+    </h2>
+    <div class="glass-card p-8 max-w-5xl mx-auto rounded-3xl shadow-lg relative overflow-hidden">
+     <img alt="Mockup of a virtual classroom live video meeting showing multiple students and an AI assistant avatar in a sleek interface with chat and collaboration tools" class="rounded-3xl shadow-lg w-full h-auto" height="450" loading="lazy" src="https://storage.googleapis.com/a1aa/image/64d88216-b80c-483e-29f6-782f3bc0f5bd.jpg" width="900"/>
+     <div class="absolute top-6 right-6 bg-[#FFB833] text-white px-4 py-2 rounded-full font-semibold shadow-lg animate-pulse select-none cursor-default">
+      Live Now
+     </div>
+    </div>
+   </section>
+   <!-- Channels & E-Library Section -->
+   <section class="px-6 py-16 max-w-7xl mx-auto w-full" id="channels-elibrary">
+    <h2 class="text-3xl font-extrabold text-[#3391FF] mb-10 text-center md:text-left">
+     Channels &amp; E-Library
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+     <div class="glass-card p-6 flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-transform duration-300">
+      <img alt="Icon representing Channel 1 with books and chat symbols, symbolizing collaborative discussion and resource sharing" class="mb-4 rounded-lg shadow-md" height="120" loading="lazy" src="https://storage.googleapis.com/a1aa/image/104dbea4-77e4-4a03-4410-0e7a8d970883.jpg" width="160"/>
+      <h3 class="text-lg font-semibold text-[#3391FF] mb-2">
+       Study Groups
+      </h3>
+      <p class="text-gray-700">
+       Join focused groups to discuss topics and share knowledge.
+      </p>
+     </div>
+     <div class="glass-card p-6 flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-transform duration-300">
+      <img alt="Icon representing Channel 2 with video and notes, symbolizing recorded lectures and note sharing" class="mb-4 rounded-lg shadow-md" height="120" loading="lazy" src="https://storage.googleapis.com/a1aa/image/1cd83d02-3ccf-40d3-2897-37652a807014.jpg" width="160"/>
+      <h3 class="text-lg font-semibold text-[#3391FF] mb-2">
+       Lecture Archives
+      </h3>
+      <p class="text-gray-700">
+       Access recorded sessions and detailed notes anytime.
+      </p>
+     </div>
+     <div class="glass-card p-6 flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-transform duration-300">
+      <img alt="Icon representing Channel 3 with ebooks and search symbol, symbolizing digital library and resource discovery" class="mb-4 rounded-lg shadow-md" height="120" loading="lazy" src="https://storage.googleapis.com/a1aa/image/a3b99ceb-e14e-4804-f242-9b256360925a.jpg" width="160"/>
+      <h3 class="text-lg font-semibold text-[#3391FF] mb-2">
+       E-Books
+      </h3>
+      <p class="text-gray-700">
+       Browse a vast collection of digital textbooks and references.
+      </p>
+     </div>
+     <div class="glass-card p-6 flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-transform duration-300">
+      <img alt="Icon representing Channel 4 with calendar and tasks, symbolizing scheduling and task management" class="mb-4 rounded-lg shadow-md" height="120" loading="lazy" src="https://storage.googleapis.com/a1aa/image/19973c38-39fe-440a-f522-15838de27c80.jpg" width="160"/>
+      <h3 class="text-lg font-semibold text-[#3391FF] mb-2">
+       Events &amp; Deadlines
+      </h3>
+      <p class="text-gray-700">
+       Stay updated with upcoming events and important deadlines.
+      </p>
+     </div>
+     <div class="glass-card p-6 flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-transform duration-300">
+      <img alt="Icon representing Channel 5 with chat bubbles and notifications, symbolizing real-time communication and alerts" class="mb-4 rounded-lg shadow-md" height="120" loading="lazy" src="https://storage.googleapis.com/a1aa/image/26bfef49-1238-4876-c661-975e8a298760.jpg" width="160"/>
+      <h3 class="text-lg font-semibold text-[#3391FF] mb-2">
+       Announcements
+      </h3>
+      <p class="text-gray-700">
+       Receive real-time updates and important announcements.
+      </p>
+     </div>
+     <div class="glass-card p-6 flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-transform duration-300">
+      <img alt="Icon representing Channel 6 with collaboration and files, symbolizing shared projects and document management" class="mb-4 rounded-lg shadow-md" height="120" loading="lazy" src="https://storage.googleapis.com/a1aa/image/02000b7d-a4fb-45ae-f5b6-cca4bda8db13.jpg" width="160"/>
+      <h3 class="text-lg font-semibold text-[#3391FF] mb-2">
+       Project Hub
+      </h3>
+      <p class="text-gray-700">
+       Collaborate on projects with shared files and task tracking.
+      </p>
+     </div>
+    </div>
+   </section>
+   <!-- Dynamic Profiles Section -->
+   <section class="px-6 py-16 max-w-7xl mx-auto w-full" id="dynamic-profiles">
+    <h2 class="text-3xl font-extrabold text-[#3391FF] mb-10 text-center md:text-left">
+     Profiles
+    </h2>
+    <div class="max-w-5xl mx-auto">
+     <div class="flex overflow-x-auto scrollbar-hide border-b border-gray-300 mb-8">
+      <button aria-selected="true" class="tab-btn flex-shrink-0 px-6 py-3 text-gray-700 font-semibold border-b-4 border-transparent hover:text-[#FFB833] transition-colors duration-300" data-tab="student" id="tab-student" role="tab" tabindex="0">
+       Student
+      </button>
+      <button aria-selected="false" class="tab-btn flex-shrink-0 px-6 py-3 text-gray-700 font-semibold border-b-4 border-transparent hover:text-[#FFB833] transition-colors duration-300" data-tab="professional" id="tab-professional" role="tab" tabindex="-1">
+       Professional
+      </button>
+      <button aria-selected="false" class="tab-btn flex-shrink-0 px-6 py-3 text-gray-700 font-semibold border-b-4 border-transparent hover:text-[#FFB833] transition-colors duration-300" data-tab="admin" id="tab-admin" role="tab" tabindex="-1">
+       Admin
+      </button>
+     </div>
+     <div>
+      <div aria-labelledby="tab-student" class="tab-content animate-fadeIn" id="student" role="tabpanel">
+       <div class="glass-card p-8 rounded-3xl shadow-lg flex flex-col md:flex-row items-center md:items-start gap-8">
+        <img alt="Profile avatar of a student wearing headphones and using a laptop, smiling and engaged in learning" class="rounded-2xl shadow-md w-48 h-48 object-cover flex-shrink-0" height="300" loading="lazy" src="https://storage.googleapis.com/a1aa/image/c079977e-283c-4ba9-6def-22ceee31f7ab.jpg" width="300"/>
+        <div class="flex flex-col max-w-xl">
+         <h3 class="text-2xl font-bold text-[#3391FF] mb-3">
+          Student Profile
+         </h3>
+         <p class="text-gray-700 mb-4">
+          Personalized dashboards, AI study assistance, and collaborative channels designed to boost student engagement and success.
+         </p>
+         <ul class="list-disc list-inside text-gray-700 space-y-2">
+          <li>
+           Adaptive learning paths tailored to your pace
+          </li>
+          <li>
+           Instant AI help for homework and projects
+          </li>
+          <li>
+           Join study groups and virtual classrooms
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div aria-labelledby="tab-professional" class="tab-content hidden animate-fadeIn" id="professional" role="tabpanel">
+       <div class="glass-card p-8 rounded-3xl shadow-lg flex flex-col md:flex-row items-center md:items-start gap-8">
+        <img alt="Profile avatar of a professional wearing glasses and business attire, working on a tablet in a modern office" class="rounded-2xl shadow-md w-48 h-48 object-cover flex-shrink-0" height="300" loading="lazy" src="https://storage.googleapis.com/a1aa/image/5b8b9352-5918-498a-36f3-b0ca4b86ab36.jpg" width="300"/>
+        <div class="flex flex-col max-w-xl">
+         <h3 class="text-2xl font-bold text-[#3391FF] mb-3">
+          Professional Profile
+         </h3>
+         <p class="text-gray-700 mb-4">
+          Tools for networking, skill development, and project collaboration tailored for working professionals.
+         </p>
+         <ul class="list-disc list-inside text-gray-700 space-y-2">
+          <li>
+           Access to expert-led workshops and webinars
+          </li>
+          <li>
+           Collaborate on projects with diverse teams
+          </li>
+          <li>
+           Track certifications and career progress
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div aria-labelledby="tab-admin" class="tab-content hidden animate-fadeIn" id="admin" role="tabpanel">
+       <div class="glass-card p-8 rounded-3xl shadow-lg flex flex-col md:flex-row items-center md:items-start gap-8">
+        <img alt="Profile avatar of an admin wearing glasses, holding a tablet and managing a virtual classroom dashboard" class="rounded-2xl shadow-md w-48 h-48 object-cover flex-shrink-0" height="300" loading="lazy" src="https://storage.googleapis.com/a1aa/image/f9f8fc71-17c1-4782-dd86-b2e67dabccfe.jpg" width="300"/>
+        <div class="flex flex-col max-w-xl">
+         <h3 class="text-2xl font-bold text-[#3391FF] mb-3">
+          Admin Profile
+         </h3>
+         <p class="text-gray-700 mb-4">
+          Comprehensive management tools for courses, users, and content to ensure smooth platform operation.
+         </p>
+         <ul class="list-disc list-inside text-gray-700 space-y-2">
+          <li>
+           Monitor user activity and engagement
+          </li>
+          <li>
+           Manage course content and schedules
+          </li>
+          <li>
+           Generate reports and analytics
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Long-form Project Explanation Section -->
+   <section class="px-6 py-16 max-w-7xl mx-auto w-full bg-white bg-opacity-30 backdrop-blur-md rounded-3xl mb-16" id="project-explanation">
+    <h2 class="text-3xl font-extrabold text-[#3391FF] mb-10 text-center md:text-left">
+     EduVerse Vision &amp; Mission
+    </h2>
+    <div class="max-w-5xl mx-auto space-y-10 text-gray-800 text-lg leading-relaxed">
+     <article>
+      <h3 class="text-2xl font-semibold mb-3 text-[#FFB833]">
+       Our Vision
+      </h3>
+      <p>
+       EduVerse envisions a world where learning is a collaborative, personalized, and AI-enhanced journey accessible to everyone, everywhere. We aim to break down barriers and empower learners and educators through innovative technology.
+      </p>
+     </article>
+     <article>
+      <h3 class="text-2xl font-semibold mb-3 text-[#FFB833]">
+       Our Mission
+      </h3>
+      <p>
+       To create an intelligent platform that seamlessly integrates AI tutors, virtual classrooms, and resource-rich channels, fostering a vibrant community of learners and professionals who support each other’s growth.
+      </p>
+     </article>
+     <article>
+      <h3 class="text-2xl font-semibold mb-3 text-[#FFB833]">
+       Key Differentiators
+      </h3>
+      <ul class="list-disc list-inside space-y-2">
+       <li>
+        AI-driven personalized learning and assistance
+       </li>
+       <li>
+        Real-time collaboration in immersive virtual classrooms
+       </li>
+       <li>
+        Comprehensive channels and e-library for easy resource access
+       </li>
+       <li>
+        Dynamic profiles tailored to diverse user needs
+       </li>
+       <li>
+        Modern, intuitive UI with glassmorphism and neumorphism design
+       </li>
+      </ul>
+     </article>
+    </div>
+   </section>
+   <!-- Footer -->
+   <footer class="bg-white bg-opacity-90 backdrop-blur-md border-t border-gray-200 py-12 px-6 mt-auto" id="contact">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+     <div>
+      <h3 class="text-xl font-bold text-[#3391FF] mb-4">
+       Follow Us
+      </h3>
+      <div class="flex space-x-6 text-[#3391FF]">
+       <a aria-label="Twitter" class="hover:text-[#FFB833] transition-colors duration-300" href="https://twitter.com/eduverse" rel="noopener" target="_blank">
+        <i class="fab fa-twitter fa-2x">
+        </i>
+       </a>
+       <a aria-label="Facebook" class="hover:text-[#FFB833] transition-colors duration-300" href="https://facebook.com/eduverse" rel="noopener" target="_blank">
+        <i class="fab fa-facebook-f fa-2x">
+        </i>
+       </a>
+       <a aria-label="LinkedIn" class="hover:text-[#FFB833] transition-colors duration-300" href="https://linkedin.com/company/eduverse" rel="noopener" target="_blank">
+        <i class="fab fa-linkedin-in fa-2x">
+        </i>
+       </a>
+       <a aria-label="Instagram" class="hover:text-[#FFB833] transition-colors duration-300" href="https://instagram.com/eduverse" rel="noopener" target="_blank">
+        <i class="fab fa-instagram fa-2x">
+        </i>
+       </a>
+      </div>
+     </div>
+    </div>
+    <p class="text-center text-gray-500 mt-10 text-sm select-none">
+     © EduVerse
+    </p>
+   </footer>
+  </main>
+  <script>
+   // Tabs functionality for Profiles section
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+
+        tabButtons.forEach((b) => {
+          b.classList.remove('tab-active');
+          b.setAttribute('aria-selected', 'false');
+          b.setAttribute('tabindex', '-1');
+        });
+        btn.classList.add('tab-active');
+        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('tabindex', '0');
+
+        tabContents.forEach((content) => {
+          if (content.id === target) {
+            content.classList.remove('hidden');
+          } else {
+            content.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Set default active tab on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const defaultTab = document.querySelector('.tab-btn[data-tab="student"]');
+      if (defaultTab) {
+        defaultTab.click();
+      }
+    });
+  </script>
+  <style>
+   @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.6s ease forwards;
+    }
+  </style>
+ </body>
+</html>
